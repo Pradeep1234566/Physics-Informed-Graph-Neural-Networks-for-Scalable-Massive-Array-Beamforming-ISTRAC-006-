@@ -1,3 +1,20 @@
+"""
+This file serves as the central execution and integration module for the
+Physics-Informed Graph Neural Networks for Scalable Massive Array
+Beamforming project (ISTRAC-006). It defines the communication system
+parameters and coordinates the execution of individual modules responsible
+for QPSK modulation, antenna parameter calculation, steering vector
+generation, received signal modelling and demodulation. The current
+implementation investigates the effect of spatial phase differences on
+signal reception and demonstrates constructive and destructive interference
+through direct signal addition. Subsequent development will integrate
+noise and interference modelling, conventional beamforming algorithms,
+graph construction, physics-informed neural networks and comparative
+performance evaluation to investigate the scalability, computational
+efficiency and robustness of the proposed beamforming system.
+"""
+
+
 import numpy as np
 
 from Modulation_demodulation.modulation import qpsk_modulation
@@ -8,9 +25,7 @@ from Modulation_demodulation.demodulation import (
 )
 
 from antenna_array.antenna_parameters import antenna_parameters
-
 from antenna_array.steering_vector import steering_vector
-
 from antenna_array.received_signal import received_signal
 
 

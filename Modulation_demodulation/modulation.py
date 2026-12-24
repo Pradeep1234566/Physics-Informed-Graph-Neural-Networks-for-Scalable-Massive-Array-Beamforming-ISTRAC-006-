@@ -1,3 +1,16 @@
+"""
+This module generates the transmitted communication signal using Quadrature
+Phase Shift Keying (QPSK) modulation. A random binary sequence is generated
+and grouped into pairs of two bits, where each pair represents a single
+QPSK symbol. The binary values are converted into bipolar In-phase (I)
+and Quadrature (Q) components and combined to form complex baseband
+symbols. The resulting signal is normalized by sqrt(2) to maintain unit
+average symbol energy. This signal represents the desired information
+transmitted by the satellite and serves as the input to the antenna
+array simulation.
+"""
+
+
 import numpy as np
 
 
