@@ -1,82 +1,31 @@
 import numpy as np
-import matplotlib.pyplot as plt
 
-# Fix the random seed so the generated bit stream is repeatable.
-np.random.seed(42)
 
-# QPSK system parameters. Each symbol carries log2(M) bits.
+def qpsk_modulation(N=10000):
 
-N = 10000
-M = 4
-k = int(np.log2(M))
+    if N % 2 != 0:
+        raise ValueError("Number of bits must be even")
 
-Rb = 6000
-Rs = Rb / k
-Ts = 1 / Rs
+    bits = np.random.randint(0, 2, N)
 
-print("Number of bits:", N)
-print("Modulation order:", M)
-print("Bits per symbol:", k)
-print("Bit rate:", Rb)
-print("Symbol rate:", Rs)
-print("Symbol duration:", Ts)
+    bit_pairs = bits.reshape(-1, 2)
 
-# Generate the input bit stream and group bits into pairs for QPSK mapping.
-bits = np.random.randint(0, 2, N)
+    I = 2 * bit_pairs[:, 0] - 1
+    Q = 2 * bit_pairs[:, 1] - 1
 
-print("First 20 bits:", bits[:20])
-print("Shape:", bits.shape)
+    s = (I + 1j * Q) / np.sqrt(2)
 
-bit_pairs = bits.reshape(-1, 2)
+    return bits, s
 
-print("First 10 bit pairs:")
-print(bit_pairs[:10])
 
-print("Shape:", bit_pairs.shape)
+if __name__ == "__main__":
 
-# QPSK carries two bits per symbol: the first bit selects the I (in-phase)
-# component and the second bit selects the Q (quadrature) component.
-# For example, (0, 1) maps to I = -1 and Q = +1. Map each bit to -1 or +1,
-# then divide by sqrt(2) later so every constellation point has unit energy.
-I = 2 * bit_pairs[:, 0] - 1  # I-axis: -1 for bit 0, +1 for bit 1
-Q = 2 * bit_pairs[:, 1] - 1  # Q-axis: -1 for bit 0, +1 for bit 1
+    np.random.seed(42)
 
-print("I components:", I[:10])
-print("Q components:", Q[:10])
+    bits, s = qpsk_modulation()
 
-s = (I + 1j * Q) / np.sqrt(2)
+    print("First 10 symbols:", s[:10])
 
-print("First 10 QPSK symbols:")
-print(s[:10])
+    print("Signal shape:", s.shape)
 
-print("Signal shape:", s.shape)
-# Measure the average power of the generated symbols.
-signal_power = np.mean(np.abs(s)**2)
-
-print("Average signal power:", signal_power)
-
-# Display the transmitted symbols in the complex plane as a QPSK constellation.
-plt.figure(figsize=(6, 6))
-
-plt.scatter(
-    s.real,
-    s.imag,
-    color='blue',
-    s=80
-)
-
-plt.axhline(0, color='black', linewidth=0.8)
-plt.axvline(0, color='black', linewidth=0.8)
-
-plt.xlabel("In-phase Component")
-plt.ylabel("Quadrature Component")
-
-plt.title("Transmitted QPSK Constellation")
-
-plt.xlim(-1.5, 1.5)
-plt.ylim(-1.5, 1.5)
-
-plt.grid(True)
-plt.axis('equal')
-
-plt.show()
+    print("Signal power:", np.mean(np.abs(s)**2))
